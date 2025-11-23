@@ -1,38 +1,192 @@
-.App {
-  text-align: center;
+.Header, .message-box {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 10px;
+  background-color: blanchedalmond;
 }
 
-.App-logo {
-  height: 40vmin;
+
+#name,#message{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 45px;
+  font-weight: bold;
+}
+#message {
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 5px;
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+}
+
+.Heading {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 35px;
+  font-weight: bolder;
+  margin: 10px 10px 15px 10px;
+}
+
+.game-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: row;
+  gap: 10px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.sudoku_grid {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 578px;
+}
+
+/* Generic Sudoku box styling */
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  font-size: 38px;
+  color: black;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+/* Background styles for box types */
+.box1, .box2, .box3 {
+  background-color: rgb(177, 176, 176);
+  border: 2px solid white;
+}
+
+/* Hover only on editable boxes */
+.box1:hover, .box2:hover, .box3:hover {
+  background-color: #b9bde7;
+}
+
+/* Selected cell */
+.selected {
+  background-color: #b9bde7 !important;
+}
+
+/* Fixed (puzzle) cells */
+.fixed {
+  font-weight: bold;
+  background-color: rgb(160, 160, 160) !important;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Wrong and Correct highlights */
+.correct {
+  background-color: #a5e1ad !important;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.wrong {
+  background-color: #f28b82 !important;
+}
+
+/* Solution hints (ghost preview) */
+.hint {
+  position: absolute;
+  font-size: 20px;
+  color: gray;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Thick borders for Sudoku 3×3 separation */
+.bl { border-left: 4px solid black; }
+.br { border-right: 4px solid black; }
+.bt { border-top: 4px solid black; }
+.bb { border-bottom: 4px solid black; }
+
+/* Buttons and number pad */
+.actbuttons {
+  background: beige;
+}
+
+.Buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 240px;
+  margin-bottom: 8px;
+}
+
+.selectdiff {
+  width: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+#NewGame, #SolvePuzzle, #difficulty {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  background-color: #538fbe;
+  padding: 2px 18px;
+  font-size: 18px;
+  border: 1px solid #2d6898;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+#difficulty {
+  padding: 0px 8px;
+  font-size: 16px;
+  text-align: center;
+}
+
+#NewGame:hover, #SolvePuzzle:hover {
+  background-color: #2577b6;
+}
+
+#NewGame:active, #SolvePuzzle:active {
+  background-color: #538fbe;
+}
+
+/* Number pad styling */
+.numpad {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 10px;
+  width: 240px;
 }
 
-.App-link {
-  color: #61dafb;
+.numpad button {
+  flex: 0 0 calc(33.333% - 7px);
+  padding: 12px 0;
+  font-size: 18px;
+  cursor: pointer;
+  background-color: #538fbe;
+  color: #fff;
+  border: 1px solid #2d6898;
+  border-radius: 2px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+.numpad button:hover {
+  background-color: #2577b6;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .game-wrap {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
   }
 }
